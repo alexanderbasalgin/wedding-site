@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Анна и Михаил - приглашение на свадьбу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Neucha&family=Bad+Script&display=swap" rel="stylesheet">
+<style>
+/* Стиль: скрапбук. Кремовая бумага, малиновая нитка с сердечками, скотч, скрепки, рукописные подписи. */
+:root{
+  --paper:#fbf3dc; --ink:#2b2427; --berry:#b3164b; --berry-dark:#8f0f3a;
+  --pink:#ee7aa5; --cream:#fff8ec; --soft:#f6c9d7;
+  --hand:'Neucha','Comic Sans MS',cursive; --head:'Caveat','Neucha',cursive; --note:'Bad Script','Caveat',cursive;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#efe3c4;color:var(--ink);font:19px/1.45 var(--hand);overflow-x:clip}
+.page{max-width:440px;margin:0 auto;background:var(--paper);overflow:hidden;box-shadow:0 0 40px #0000001a}
+section{position:relative;padding:44px 24px}
+h2{margin:0 0 18px;font:700 46px/1 var(--head);text-align:center}
+p{margin:0}
+.center{text-align:center}
+.berry{color:var(--berry)}
+.note{position:absolute;font:16px/1.2 var(--note);color:var(--berry);white-space:nowrap}
+
+/* нитка с сердечком сверху */
+.thread{display:block;width:100%;height:auto}
+.thread path.line{fill:none;stroke:var(--berry);stroke-width:2.2;stroke-linecap:round}
+.heart{fill:var(--berry)}
+
+/* первый экран */
+.hero{padding:0 0 0;text-align:center}
+.hero .thread{margin-bottom:34px}
+.pre{font-size:26px}
+h1{margin:10px 0 0;font:500 clamp(46px,14vw,62px)/1 var(--head);color:var(--berry);letter-spacing:.02em;white-space:nowrap}
+.quotes{display:flex;justify-content:space-between;gap:14px;padding:16px 24px 0;font:17px/1.15 var(--note);text-align:left}
+.quotes p:last-child{align-self:flex-start;white-space:nowrap}
+.sticker{position:relative;margin:10px 0 0;height:300px}
+.sticker svg{position:absolute;left:50%;bottom:0;width:390px;max-width:none;transform:translateX(-50%);
+  filter:drop-shadow(3px 0 0 var(--berry)) drop-shadow(-3px 0 0 var(--berry)) drop-shadow(0 3px 0 var(--berry)) drop-shadow(0 -3px 0 var(--berry))}
+.sticker img{position:absolute;left:50%;bottom:0;width:100%;transform:translateX(-50%);
+  filter:drop-shadow(3px 0 0 var(--berry)) drop-shadow(-3px 0 0 var(--berry)) drop-shadow(0 3px 0 var(--berry)) drop-shadow(0 -3px 0 var(--berry))}
+.sticker figcaption{position:absolute;left:0;right:0;bottom:22px;font:15px var(--hand);color:#7b6f66}
+
+/* бегущая лента */
+.ticker{background:var(--berry);color:var(--cream);overflow:hidden;white-space:nowrap;font:15px/34px var(--note)}
+.ticker .track{display:inline-block;animation:run 18s linear infinite}
+.ticker span{padding:0 18px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* приглашение и календарь */
+.invite p{font-size:21px}
+.date{margin-top:10px;font:500 40px/1 var(--head);color:var(--berry)}
+.card{position:relative;background:#fffdf8;box-shadow:0 2px 0 #0000000d,0 10px 24px #6b4a2a1a;padding:30px 18px 22px}
+.tape{position:absolute;left:50%;top:-16px;width:130px;height:34px;transform:translateX(-50%) rotate(-5deg);
+  background:linear-gradient(90deg,#e9e6df,#f4f2ec 50%,#e4e0d8);opacity:.92;
+  clip-path:polygon(3% 8%,10% 0,20% 10%,32% 2%,45% 9%,58% 0,70% 8%,82% 1%,94% 9%,100% 2%,97% 50%,100% 96%,90% 88%,78% 100%,66% 91%,52% 99%,40% 90%,28% 100%,16% 92%,5% 100%,0 92%,3% 50%)}
+.cal{margin:40px 4px 0}
+.cal .month{text-align:center;font-size:26px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;row-gap:4px;font-size:21px}
+.grid .wd{color:var(--berry);font-size:20px}
+.grid .muted{color:#b4aba3}
+.grid .day{position:relative;line-height:40px}
+.grid .day svg{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%)}
+.grid .day svg path{fill:none;stroke:var(--berry);stroke-width:2.4;stroke-linecap:round}
+.cal-wrap{position:relative;padding-bottom:30px}
+.cal-wrap .note{right:6px;bottom:2px;transform:rotate(-10deg)}
+
+/* тайминг */
+.timing{padding-bottom:20px}
+.route{position:relative;aspect-ratio:400/720;margin:0 -24px}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.route path.line{fill:none;stroke:var(--berry);stroke-width:2.2;stroke-linecap:round}
+.ev{position:absolute;translate:-50% -50%;text-align:center;background:var(--paper);padding:4px 10px;border-radius:12px}
+.ev b{display:block;font:500 40px/1 var(--head)}
+.ev span{font-size:20px}
+.route .note{left:9%;top:21%;transform:rotate(-18deg)}
+
+/* локация */
+.photo{position:relative;margin:8px 0 0;background:#fffdf8;padding:12px;box-shadow:0 10px 24px #6b4a2a1a;transform:rotate(-1deg)}
+.photo .ph{aspect-ratio:4/3;background:linear-gradient(160deg,#cfcac3,#8f8a84);display:flex;align-items:center;justify-content:center;color:#f4f1ec;font-size:17px;filter:grayscale(1)}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.clip{position:absolute;left:18px;top:-24px;width:26px;height:64px}
+.photo .note{left:-4px;bottom:-26px;transform:rotate(-14deg)}
+.place{margin-top:40px;text-align:center}
+.place b{display:block;font:700 32px/1.05 var(--head)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;margin-top:14px;border-radius:24px;border:1.5px solid var(--berry);color:var(--berry);text-decoration:none;font:19px var(--hand)}
+.btn:hover{background:var(--berry);color:var(--cream)}
+
+/* дресс-код */
+.dress .card{text-align:center;margin-top:34px}
+.dots{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.dots i{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px #00000014}
+
+/* пожелания */
+.env-wrap{position:relative;width:270px;margin:34px auto 10px}
+.env-wrap .tape{left:8px;top:-8px;width:96px;transform:rotate(-32deg)}
+.env-wrap .note{right:-14px;bottom:26px;transform:rotate(-28deg)}
+
+/* анкета */
+.rsvp{background:var(--berry);color:var(--cream);padding-bottom:20px}
+.rsvp p.lead{text-align:center;font-size:20px;margin-bottom:22px}
+.field{margin:0 0 22px}
+.field>label,.field legend{display:block;font-size:19px;margin-bottom:8px;padding:0}
+fieldset{border:0;margin:0 0 22px;padding:0}
+.in{width:100%;height:46px;background:transparent;border:0;border-bottom:1.5px solid #f6c9d7;color:var(--cream);font:19px var(--hand);padding:0 2px;outline:none}
+.in::placeholder{color:#f2a9c3}
+.in:focus{border-bottom-color:var(--cream)}
+.opt{display:flex;align-items:center;gap:12px;min-height:40px;cursor:pointer}
+.opt input{appearance:none;width:24px;height:24px;margin:0;border:2px solid #f6a3c0;flex:none;display:grid;place-content:center;cursor:pointer}
+.opt input[type=radio]{border-radius:50%}
+.opt input[type=checkbox]{border-radius:3px}
+.opt input:checked{background:var(--cream);border-color:var(--cream)}
+.opt input[type=radio]:checked{box-shadow:inset 0 0 0 4px var(--berry)}
+.opt input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--berry);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt input:focus-visible,.send:focus-visible,.btn:focus-visible{outline:2px dashed var(--cream);outline-offset:3px}
+.send{width:100%;height:58px;border:0;border-radius:29px;background:var(--cream);color:var(--berry);font:22px var(--hand);cursor:pointer;margin-top:6px}
+.thanks{display:none;text-align:center;padding:30px 0 10px}
+.thanks b{display:block;font:700 40px/1 var(--head)}
+.done .thanks{display:block}.done form{display:none}
+.final{background:var(--berry);color:var(--cream);text-align:center;padding:30px 24px 0}
+.final .big{font:700 clamp(30px,9vw,40px)/1.1 var(--note);white-space:nowrap}
+.final .d{font:500 38px/1.1 var(--head);margin-top:8px}
+.final .thread{width:calc(100% + 48px);margin-left:-24px}
+.final .thread path.line{stroke:var(--cream)}
+.final .thread .heart{fill:var(--cream)}
+
+/* анимации появления */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.on{opacity:1;transform:none}
+.js h1{clip-path:inset(0 100% 0 0);animation:wipe 1.4s .5s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.js .quotes p{opacity:0;animation:fade .7s forwards}
+.js .quotes p:first-child{animation-delay:1.9s}.js .quotes p:last-child{animation-delay:2.5s}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .js .rv,.js .quotes p{opacity:1;transform:none;animation:none}
+  .js h1{clip-path:none;animation:none}
+  .ticker .track{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+<section class="hero">
+  <svg class="thread draw" viewBox="0 0 400 90" aria-hidden="true">
+    <path class="line" d="M-10 8 C 70 60, 150 74, 200 58 C 250 42, 320 60, 410 20"></path>
+    <use href="#hrt" class="heart" transform="translate(200 60) scale(1.7)"></use>
+  </svg>
+  <p class="pre">наконец-то</p>
+  <h1>МЫ ЖЕНИМСЯ</h1>
+  <div class="quotes">
+    <p>- а когда вырастем,<br>ты на мне женишься?</p>
+    <p>- конечно!</p>
+  </div>
+  <figure class="sticker">
+    <!-- Сюда детское фото пары без фона (PNG): <img src="photo-kids.png" alt="Анна и Михаил в детстве"> -->
+    <svg viewBox="0 0 390 300" aria-hidden="true">
+      <path d="M40 300 C 40 230, 70 205, 115 200 C 80 190, 70 160, 72 130 C 75 80, 105 58, 140 60 C 180 62, 200 95, 198 135 C 196 165, 182 188, 160 198 C 205 205, 225 235, 228 300 Z" fill="#e8ddd0"></path>
+      <path d="M180 300 C 182 235, 205 205, 250 198 C 222 185, 210 150, 214 118 C 220 70, 255 45, 290 50 C 330 56, 350 92, 344 130 C 340 160, 325 182, 300 194 C 345 205, 368 240, 370 300 Z" fill="#ddd2c4"></path>
+    </svg>
+    <figcaption>здесь будет ваше детское фото</figcaption>
+  </figure>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="tick"></div></div>
+
+<section class="invite center">
+  <p class="rv">Дорогие друзья и близкие!<br>Мы приглашаем вас разделить с нами самый счастливый день, который состоится</p>
+  <div class="date rv" id="dateLine"></div>
+  <div class="cal-wrap rv">
+    <div class="card cal">
+      <div class="tape"></div>
+      <div class="month" id="month"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <span class="note">сохраняйте дату</span>
+  </div>
+</section>
+
+<section class="timing">
+  <h2 class="rv">Тайминг</h2>
+  <div class="route" id="route">
+    <svg viewBox="0 0 400 720" aria-hidden="true">
+      <path class="line" id="routePath" d="M305 62 C 385 120, 330 180, 200 200 C 70 220, 10 290, 92 342 C 120 380, 80 420, 170 452 C 260 482, 380 470, 360 540 C 345 590, 300 600, 305 622 C 310 660, 360 690, 410 700"></path>
+      <use href="#hrt" class="heart" transform="translate(305 52) scale(2)"></use>
+      <use href="#hrt" class="heart" transform="translate(92 332) scale(2)"></use>
+      <use href="#hrt" class="heart" transform="translate(305 612) scale(2)"></use>
+    </svg>
+    <div id="events"></div>
+    <span class="note">план нашего дня</span>
+  </div>
+</section>
+
+<section class="location">
+  <h2 class="rv">Локация</h2>
+  <div class="photo rv">
+    <svg class="clip" viewBox="0 0 26 64" aria-hidden="true"><path d="M8 50 V12 a5 5 0 0 1 10 0 V54 a8 8 0 0 1 -16 0 V18" fill="none" stroke="#b3164b" stroke-width="2.4" stroke-linecap="round"></path></svg>
+    <div class="ph">фото места</div>
+    <span class="note">есть парковка ♡</span>
+  </div>
+  <div class="place rv">
+    <b id="venue"></b>
+    <span id="address"></span><br>
+    <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener">Открыть на карте</a>
+  </div>
+</section>
+
+<section class="dress">
+  <h2 class="rv">Дресс-код</h2>
+  <div class="card rv">
+    <div class="tape"></div>
+    <p>Мы старались сделать праздник красивым и уютным и будем рады, если вы поддержите нашу палитру</p>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="wishes center">
+  <h2 class="rv">Пожелания</h2>
+  <p class="rv">Не ломайте голову над подарком: нам будет приятнее всего получить ваши тёплые слова и вклад в конверте</p>
+  <div class="env-wrap rv">
+    <svg viewBox="0 0 270 176" aria-hidden="true" style="display:block;width:100%;height:auto">
+      <rect x="0" y="0" width="270" height="176" rx="3" fill="#f17ba6"></rect>
+      <path d="M0 176 L135 92 L270 176 Z" fill="#ec6c9b"></path>
+      <path d="M0 0 L135 104 L270 0" fill="#f58cb2" stroke="#e15d8d" stroke-width="1"></path>
+    </svg>
+    <div class="tape"></div>
+    <span class="note">копим на путешествие</span>
+  </div>
+</section>
+
+<section class="rsvp" id="rsvp">
+  <h2 class="rv">Анкета гостя</h2>
+  <p class="lead rv">Пожалуйста, подтвердите своё присутствие до <span id="deadline"></span>, это очень поможет нам в подготовке</p>
+  <form id="form" class="rv">
+    <div class="field"><label for="g-name">Имя и фамилия</label><input class="in" id="g-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div>
+    <fieldset>
+      <legend>Планируете быть на свадьбе?</legend>
+      <label class="opt"><input type="radio" name="attend" value="yes" required> Конечно да!</label>
+      <label class="opt"><input type="radio" name="attend" value="no"> К сожалению, нет</label>
+      <label class="opt"><input type="radio" name="attend" value="later"> Отвечу чуть позже</label>
+    </fieldset>
+    <div class="field"><label for="g-plus">Если придёте с парой или семьёй, напишите их имена</label><input class="in" id="g-plus" name="plus" placeholder="Имя и фамилия"></div>
+    <fieldset>
+      <legend>Что предпочитаете пить? Можно несколько</legend>
+      <div id="drinks"></div>
+    </fieldset>
+    <div class="field"><label for="g-food">Аллергии и пожелания по еде</label><input class="in" id="g-food" name="food" placeholder="Например, не ем рыбу"></div>
+    <button class="send" type="submit">отправить</button>
+  </form>
+  <div class="thanks" role="status"><b>Спасибо!</b>Ваш ответ записан. Мы очень ждём встречи<br><small style="opacity:.75">(демо-версия: ответ пока никуда не отправляется)</small></div>
+</section>
+
+<section class="final">
+  <div class="big rv">мы вас очень ждём!</div>
+  <div class="d rv" id="dateShort"></div>
+  <p class="rv" style="margin-top:14px">ваши <span id="couple"></span></p>
+  <svg class="thread" viewBox="0 0 400 110" aria-hidden="true" style="margin-top:20px">
+    <path class="line" d="M-10 30 C 80 120, 170 100, 200 80 C 240 52, 330 90, 410 108"></path>
+    <use href="#hrt" class="heart" transform="translate(200 76) scale(1.5)"></use>
+  </svg>
+</section>
+
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><path id="hrt" d="M0 -5 C -3 -12, -14 -10, -12 -1 C -11 5, -3 9, 0 13 C 3 9, 11 5, 12 -1 C 14 -10, 3 -12, 0 -5 Z"></path></defs>
+</svg>
+
+<script>
+{
+  // ===== Данные свадьбы: всё меняется здесь =====
+  const W = {
+    couple: 'Анна и Михаил',
+    date: [2027, 8, 14],      // год, месяц, день
+    time: '15:00',
+    deadline: '1 июля',
+    plan: [
+      ['15:00', 'сбор гостей'],
+      ['16:00', 'торжественная церемония'],
+      ['17:00', 'банкет']
+    ],
+    venue: 'Сосновая усадьба',
+    address: 'Ленинградская обл., 40 минут от Петербурга',
+    map: 'https://yandex.ru/maps/',
+    palette: ['#e9b3bd', '#e07fa2', '#f7e7d4', '#b3164b'],
+    drinks: ['игристое', 'вино белое', 'вино красное', 'коньяк', 'виски', 'не пью алкоголь']
+  };
+  // ==============================================
+
+  document.documentElement.classList.add('js');
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  const [Y, M, D] = W.date;
+  const dstr = `${pad(D)}.${pad(M)}.${Y}`;
+
+  $('dateLine').textContent = `${dstr} в ${W.time}`;
+  $('dateShort').textContent = dstr;
+  $('couple').textContent = W.couple;
+  $('deadline').textContent = W.deadline;
+  $('venue').textContent = W.venue;
+  $('address').textContent = W.address;
+  $('mapLink').href = W.map;
+  document.title = `${W.couple} - приглашение на свадьбу`;
+
+  // бегущая лента
+  const word = '<span>приглашение на свадьбу</span>';
+  $('tick').innerHTML = word.repeat(16);
+
+  // календарь месяца со свадьбой
+  const months = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  $('month').textContent = months[M - 1];
+  const first = new Date(Y, M - 1, 1);
+  const lead = (first.getDay() + 6) % 7;
+  const inMonth = new Date(Y, M, 0).getDate();
+  const prevDays = new Date(Y, M - 1, 0).getDate();
+  const circle = '<svg viewBox="0 0 46 46"><path d="M30 6 C 14 2, 3 14, 5 26 C 7 40, 30 44, 39 32 C 46 22, 38 8, 24 7 C 18 7, 14 9, 12 11"/></svg>';
+  let cells = ['пн','вт','ср','чт','пт','сб','вс'].map(w => `<div class="wd">${w}</div>`).join('');
+  for (let i = lead; i > 0; i--) cells += `<div class="day muted">${prevDays - i + 1}</div>`;
+  for (let d = 1; d <= inMonth; d++) cells += `<div class="day">${d === D ? circle : ''}${d}</div>`;
+  const tail = (7 - (lead + inMonth) % 7) % 7;
+  for (let d = 1; d <= tail; d++) cells += `<div class="day muted">${d}</div>`;
+  $('grid').innerHTML = cells;
+
+  // тайминг: события по точкам нитки (в процентах от блока 400x720)
+  const spots = [[42, 8.5], [60, 46], [42, 86]];
+  $('events').innerHTML = W.plan.slice(0, 3).map((p, i) => {
+    const el = document.createElement('div');
+    el.className = 'ev rv';
+    el.style.left = spots[i][0] + '%';
+    el.style.top = spots[i][1] + '%';
+    const b = document.createElement('b'); b.textContent = p[0];
+    const s = document.createElement('span'); s.textContent = p[1];
+    el.append(b, s);
+    return el.outerHTML;
+  }).join('');
+
+  // палитра и напитки
+  $('dots').innerHTML = W.palette.map(c => `<i style="background:${c}"></i>`).join('');
+  $('drinks').innerHTML = W.drinks.map(d => {
+    const l = document.createElement('label'); l.className = 'opt';
+    const i = document.createElement('input'); i.type = 'checkbox'; i.name = 'drinks'; i.value = d;
+    l.append(i, ' ' + d);
+    return l.outerHTML;
+  }).join('');
+
+  // анкета (пока демо: ответ только показывается)
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    $('rsvp').classList.add('done');
+  });
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // появление блоков при прокрутке
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('on'); io.unobserve(x.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // нитка тайминга рисуется по мере прокрутки
+  const rp = $('routePath');
+  const len = rp.getTotalLength();
+  rp.style.strokeDasharray = len;
+  const drawRoute = () => {
+    const r = $('route').getBoundingClientRect();
+    const k = still ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height * 0.9)));
+    rp.style.strokeDashoffset = len * (1 - k);
+  };
+  addEventListener('scroll', drawRoute, { passive: true });
+  addEventListener('resize', drawRoute);
+  drawRoute();
+
+  // верхняя нитка дорисовывается при загрузке
+  const top = document.querySelector('.hero .thread .line');
+  const tl = top.getTotalLength();
+  if (!still) {
+    top.style.strokeDasharray = tl; top.style.strokeDashoffset = tl;
+    top.animate([{ strokeDashoffset: tl }, { strokeDashoffset: 0 }], { duration: 1400, easing: 'ease-out', fill: 'forwards' });
+  }
+}
+</script>
+</body>
+</html>
